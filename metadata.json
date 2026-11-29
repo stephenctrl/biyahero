@@ -1,0 +1,6 @@
+{
+  "name": "Para Na Po",
+  "description": "A post-commute mental health sanctuary and decompression space for Filipino commuters, featuring a mood and stress check-in, Exit Pass micro-journal, guided box breathing, and self-care habit tracker.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

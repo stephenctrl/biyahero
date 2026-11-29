@@ -1,0 +1,254 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us — Para Na Po</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7a5a75c630ffe546===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#F5EFEB',
+        'on-surface': '#2F4156',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#2F4156',
+        'sky-blue': '#C8D9E6',
+        'on-sky-blue': '#2F4156',
+        'primary': '#2F4156',
+        'on-primary': '#FFFFFF',
+        'secondary': '#567C8D',
+        'on-secondary': '#FFFFFF',
+        'outline': '#567C8D',
+        'outline-subtle': '#C8D9E6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-flip': '400ms',
+        'breath-cycle': '4000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-flip': '0ms',
+        'breath-cycle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-flip': 'cubic-bezier(0.2, 0, 0, 1)',
+        'breath-cycle': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wght@0,5..1200,500..700;1,5..1200,500..700&amp;family=Poppins:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <div class="min-h-screen flex flex-col bg-surface text-on-surface">
+
+    <!-- Global Sticky Navigation -->
+    <header class="sticky top-0 z-30 bg-surface-card border-b border-outline-subtle">
+      <div class="max-w-6xl mx-auto px-md md:px-xl h-16 flex items-center justify-between gap-md">
+        <a href="../home/Homepage.html" class="flex items-center gap-sm text-on-surface shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">
+          <span class="material-symbols-outlined text-secondary text-[24px]" aria-hidden="true">departure_board</span>
+          <span class="font-headline text-title-lg text-on-surface whitespace-nowrap" data-design-text-token="title-lg">Para Na Po</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-lg">
+          <a href="../home/Homepage.html" class="py-sm border-b-2 border-transparent font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="../check-in/MentalHealthCheckIn.html" class="py-sm border-b-2 border-transparent font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Mental Health Check-In</span>
+          </a>
+          <a href="../journal/ExitPassJournal.html" class="py-sm border-b-2 border-transparent font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Digital Journal</span>
+          </a>
+          <a href="../activities/ActivitiesAndSelfCare.html" class="py-sm border-b-2 border-transparent font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Activities &amp; Self-Care</span>
+          </a>
+          <a href="../about/AboutUs.html" aria-current="page" class="py-sm border-b-2 border-secondary font-label text-label-lg text-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">About Us</span>
+          </a>
+        </nav>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-subtle bg-surface text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <nav id="mobile-menu" aria-label="Mobile navigation" class="hidden md:hidden border-t border-outline-subtle bg-surface-card px-md py-md flex-col gap-sm">
+        <a href="../home/Homepage.html" class="px-md py-sm rounded-md font-label text-label-lg text-on-surface hover:bg-surface">Home</a>
+        <a href="../check-in/MentalHealthCheckIn.html" class="px-md py-sm rounded-md font-label text-label-lg text-on-surface hover:bg-surface">Mental Health Check-In</a>
+        <a href="../journal/ExitPassJournal.html" class="px-md py-sm rounded-md font-label text-label-lg text-on-surface hover:bg-surface">Digital Journal</a>
+        <a href="../activities/ActivitiesAndSelfCare.html" class="px-md py-sm rounded-md font-label text-label-lg text-on-surface hover:bg-surface">Activities &amp; Self-Care</a>
+        <a href="../about/AboutUs.html" aria-current="page" class="px-md py-sm rounded-md bg-sky-blue font-label text-label-lg text-on-sky-blue">About Us</a>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero Story Section -->
+      <section class="max-w-5xl mx-auto px-md md:px-xl pt-2xl pb-xl flex flex-col gap-md">
+        <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">OUR STORY / ABOUT US</span>
+        <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+          A quiet stop for every commuter who kept going.
+        </h1>
+        <p class="font-body text-body-lg text-on-surface max-w-prose text-pretty" data-design-text-token="body-lg">
+          <strong>Para Na Po</strong> was born from a daily reality shared by millions across the Philippines: waking up before sunrise, braving hours of unpredictable traffic, standing in crowded terminals, and still being expected to arrive calm and productive. While we advocate for better public transport, commuters also deserve a gentle space to recover today.
+        </p>
+      </section>
+
+      <!-- 3-Column Pillar Cards -->
+      <section class="max-w-6xl mx-auto px-md md:px-xl py-xl">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+          <!-- Pillar 1 -->
+          <article class="h-full bg-surface-card border border-outline-subtle rounded-lg p-lg shadow-sm flex flex-col gap-md">
+            <div class="w-11 h-11 rounded-full bg-sky-blue flex items-center justify-center text-primary">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">commute</span>
+            </div>
+            <h2 class="font-title text-title-lg text-on-surface-card" data-design-text-token="title-lg">The Commuting Crisis</h2>
+            <p class="font-body text-body-md text-secondary text-pretty" data-design-text-token="body-md">
+              Unreliable schedules, fragmented transfers, and severe congestion turn a simple trip into a three-hour ordeal of uncertainty and lost personal time.
+            </p>
+          </article>
+
+          <!-- Pillar 2 -->
+          <article class="h-full bg-surface-card border border-outline-subtle rounded-lg p-lg shadow-sm flex flex-col gap-md">
+            <div class="w-11 h-11 rounded-full bg-sky-blue flex items-center justify-center text-primary">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">favorite</span>
+            </div>
+            <h2 class="font-title text-title-lg text-on-surface-card" data-design-text-token="title-lg">Emotional &amp; Physical Impact</h2>
+            <p class="font-body text-body-md text-secondary text-pretty" data-design-text-token="body-md">
+              Chronic transit stress keeps the nervous system on high alert — leaving commuters with tension headaches, sensory overload, and quiet burnout.
+            </p>
+          </article>
+
+          <!-- Pillar 3 -->
+          <article class="h-full bg-surface-card border border-outline-subtle rounded-lg p-lg shadow-sm flex flex-col gap-md">
+            <div class="w-11 h-11 rounded-full bg-sky-blue flex items-center justify-center text-primary">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">nights_stay</span>
+            </div>
+            <h2 class="font-title text-title-lg text-on-surface-card" data-design-text-token="title-lg">Why Recovery Matters</h2>
+            <p class="font-body text-body-md text-secondary text-pretty" data-design-text-token="body-md">
+              Intentional post-commute decompression helps separate the stress of the road from the rest of your life, restoring agency and calm.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Full-Width Feature Banner -->
+      <section class="bg-primary text-on-primary py-2xl my-lg">
+        <div class="max-w-5xl mx-auto px-md md:px-xl flex flex-col gap-md">
+          <span class="font-mono text-mono-sm text-sky-blue" data-design-text-token="mono-sm">WHY POST-CRISIS DECOMPRESSION MATTERS</span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-primary text-balance" data-design-text-token="headline-lg">
+            Rest is not a reward for surviving the commute. It is how we protect our humanity along the way.
+          </h2>
+          <p class="font-body text-body-lg text-sky-blue max-w-prose text-pretty" data-design-text-token="body-lg">
+            When daily transit feels like a marathon, even ten minutes of deliberate grounding — naming what you feel, breathing slowly, and punching your Exit Pass — signals to your body that the journey is over and you are safe.
+          </p>
+        </div>
+      </section>
+
+      <!-- Acknowledgments Section -->
+      <section class="max-w-6xl mx-auto px-md md:px-xl py-2xl flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Community &amp; Credits</span>
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Acknowledgments</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+          <article class="h-full bg-sky-blue border border-outline-subtle rounded-lg p-lg flex flex-col gap-xs">
+            <h3 class="font-title text-title-md text-on-sky-blue" data-design-text-token="title-md">Project Creators</h3>
+            <p class="font-body text-body-md text-on-sky-blue text-pretty" data-design-text-token="body-md">
+              Designed and crafted by Filipino student advocates and UI/UX researchers committed to commuter-centered mental health tools.
+            </p>
+          </article>
+
+          <article class="h-full bg-surface-card border border-outline-subtle rounded-lg p-lg flex flex-col gap-xs">
+            <h3 class="font-title text-title-md text-on-surface-card" data-design-text-token="title-md">Commuter Stories</h3>
+            <p class="font-body text-body-md text-secondary text-pretty" data-design-text-token="body-md">
+              Inspired by everyday passengers along EDSA, Taft, Commonwealth, and regional jeepney routes who shared their coping rituals.
+            </p>
+          </article>
+
+          <article class="h-full bg-surface-card border border-outline-subtle rounded-lg p-lg flex flex-col gap-xs">
+            <h3 class="font-title text-title-md text-on-surface-card" data-design-text-token="title-md">Mental Health Advocacy</h3>
+            <p class="font-body text-body-md text-secondary text-pretty" data-design-text-token="body-md">
+              Guided by evidence-based grounding practices, somatic breathing exercises, and community care frameworks.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="border-t border-outline-subtle bg-surface-card py-lg">
+      <div class="max-w-6xl mx-auto px-md md:px-xl flex flex-col sm:flex-row items-center justify-between gap-md">
+        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-sm">
+          <span class="font-headline text-title-md text-on-surface whitespace-nowrap shrink-0" data-design-text-token="title-md">Para Na Po</span>
+          <span class="font-body text-body-md text-secondary" data-design-text-token="body-md">• Post-commute decompression for Filipino commuters.</span>
+        </div>
+        <span class="font-mono text-mono-sm text-secondary whitespace-nowrap shrink-0" data-design-text-token="mono-sm">Safe Pause • 2026</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden', !isHidden);
+        mobileMenu.classList.toggle('flex', isHidden);
+        menuBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+    }
+  </script>
+
+
+</body></html>

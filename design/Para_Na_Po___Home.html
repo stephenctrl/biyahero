@@ -1,0 +1,364 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Na Po — Post-Commute Sanctuary</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7a5a75c630ffe546===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#F5EFEB',
+        'on-surface': '#2F4156',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#2F4156',
+        'sky-blue': '#C8D9E6',
+        'on-sky-blue': '#2F4156',
+        'primary': '#2F4156',
+        'on-primary': '#FFFFFF',
+        'secondary': '#567C8D',
+        'on-secondary': '#FFFFFF',
+        'outline': '#567C8D',
+        'outline-subtle': '#C8D9E6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-flip': '400ms',
+        'breath-cycle': '4000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-flip': '0ms',
+        'breath-cycle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-flip': 'cubic-bezier(0.2, 0, 0, 1)',
+        'breath-cycle': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wght@0,5..1200,500..700;1,5..1200,500..700&amp;family=Poppins:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <div class="min-h-screen flex flex-col bg-surface text-on-surface">
+
+    <!-- Global Sticky Navigation -->
+    <header class="sticky top-0 z-30 bg-surface-card border-b border-outline-subtle">
+      <div class="max-w-6xl mx-auto px-md md:px-xl h-16 flex items-center justify-between gap-md">
+        <a href="../home/Homepage.html" class="flex items-center gap-sm text-on-surface shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">
+          <span class="material-symbols-outlined text-secondary text-[24px]" aria-hidden="true">departure_board</span>
+          <span class="font-headline text-title-lg text-on-surface whitespace-nowrap" data-design-text-token="title-lg">Para Na Po</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-lg">
+          <a href="../home/Homepage.html" aria-current="page" class="py-sm border-b-2 border-secondary font-label text-label-lg text-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="../check-in/MentalHealthCheckIn.html" class="py-sm border-b-2 border-transparent font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Mental Health Check-In</span>
+          </a>
+          <a href="../journal/ExitPassJournal.html" class="py-sm border-b-2 border-transparent font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Digital Journal</span>
+          </a>
+          <a href="../activities/ActivitiesAndSelfCare.html" class="py-sm border-b-2 border-transparent font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Activities &amp; Self-Care</span>
+          </a>
+          <a href="../about/AboutUs.html" class="py-sm border-b-2 border-transparent font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">About Us</span>
+          </a>
+        </nav>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-subtle bg-surface text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <nav id="mobile-menu" aria-label="Mobile navigation" class="hidden md:hidden border-t border-outline-subtle bg-surface-card px-md py-md flex-col gap-sm">
+        <a href="../home/Homepage.html" aria-current="page" class="px-md py-sm rounded-md bg-sky-blue font-label text-label-lg text-on-sky-blue">Home</a>
+        <a href="../check-in/MentalHealthCheckIn.html" class="px-md py-sm rounded-md font-label text-label-lg text-on-surface hover:bg-surface">Mental Health Check-In</a>
+        <a href="../journal/ExitPassJournal.html" class="px-md py-sm rounded-md font-label text-label-lg text-on-surface hover:bg-surface">Digital Journal</a>
+        <a href="../activities/ActivitiesAndSelfCare.html" class="px-md py-sm rounded-md font-label text-label-lg text-on-surface hover:bg-surface">Activities &amp; Self-Care</a>
+        <a href="../about/AboutUs.html" class="px-md py-sm rounded-md font-label text-label-lg text-on-surface hover:bg-surface">About Us</a>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero Section -->
+      <section class="max-w-6xl mx-auto px-md md:px-xl pt-xl pb-2xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
+          <div class="lg:col-span-6 flex flex-col gap-lg">
+            <div class="inline-flex items-center gap-xs self-start px-md py-xs rounded-full bg-sky-blue text-on-sky-blue">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">spa</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Post-Commute Sanctuary</span>
+            </div>
+
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">Para Na Po</h1>
+
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty max-w-prose">
+              You made it through the gridlock, the long terminal queues, and the crowded ride. This is your quiet pause — a gentle space for Filipino commuters to set down the weight of the road before stepping back into life.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-md pt-xs">
+              <a href="../check-in/MentalHealthCheckIn.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm px-lg py-md rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <span data-design-text-token="label-lg">Begin Check-In</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+
+              <a href="../activities/ActivitiesAndSelfCare.html" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center gap-sm px-lg py-md rounded-full bg-surface-card border border-outline text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-sky-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-outline">
+                <span data-design-text-token="label-lg">Take a Breath</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="bg-surface-card border border-outline-subtle rounded-xl p-md shadow-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBM1HG5kbDCA6XXOCKxPUHVDDuAx4bj0CjdV70Wp7930uClJce4lg3iGxj2z-RGHUqlCarb2lO45DCWSZorv7ktjcVGcNuolzuFr69HqeRYZTq2orI8h5fu3rQ030PhJewwvYtOah42wvzuqIJEfwMG_nQYEz9TH97UEMVtdflKkLzrJZ9YhyTHO8bdWXRrcKCazKgOZHsr_EHELYF9moQDS86zIYgVWrEkuPELNz7UiepzNXEzmLX3ilsJ1d7X" alt="Illustration of a calm Filipino commuter resting by a transit window at dusk" class="w-full h-72 md:h-96 object-cover rounded-lg" data-stitch-original-src="e50b111a3e318bb0===../../images/hero_commuter_pause.jpg">
+              <div class="pt-md px-xs flex items-center justify-between gap-md">
+                <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Step off the ride. You are safe to rest here.</span>
+                <span class="font-mono text-mono-sm text-secondary tabular-nums" data-design-text-token="mono-sm">STOP 01</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Comforting Messages ("Sticky Notes" Board) -->
+      <section class="border-y border-outline-subtle bg-surface-card py-2xl">
+        <div class="max-w-6xl mx-auto px-md md:px-xl flex flex-col gap-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Community Corkboard</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface-card text-balance" data-design-text-token="headline-lg">Notes Left for the Next Passenger</h2>
+            </div>
+            <p class="font-body text-body-md text-secondary max-w-md text-pretty" data-design-text-token="body-md">
+              Small reminders pinned by fellow commuters who know how heavy the trip home can feel.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-lg items-stretch">
+            <!-- Anchor Note -->
+            <article class="bg-sky-blue text-on-sky-blue border border-outline rounded-md p-lg shadow-sm -rotate-1 flex flex-col justify-between gap-md transition-transform duration-state-change hover:rotate-0">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">push_pin</span>
+                <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">#01</span>
+              </div>
+              <p class="font-headline text-headline-md text-on-sky-blue text-pretty" data-design-text-token="headline-md">
+                “You made it, that&#39;s enough for now.”
+              </p>
+              <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">— Anchor Note</span>
+            </article>
+
+            <!-- Note 2 -->
+            <article class="bg-surface text-on-surface border border-outline-subtle rounded-md p-lg shadow-sm rotate-1 flex flex-col justify-between gap-md transition-transform duration-state-change hover:rotate-0">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">push_pin</span>
+                <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">#02</span>
+              </div>
+              <p class="font-body text-body-lg text-on-surface text-pretty" data-design-text-token="body-lg">
+                “Unclench your jaw. Drop your shoulders. The jeepney is no longer moving, and neither do you have to.”
+              </p>
+              <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">— LRT-2 Commuter</span>
+            </article>
+
+            <!-- Note 3 -->
+            <article class="bg-surface-card text-on-surface-card border border-outline-subtle rounded-md p-lg shadow-sm -rotate-1 flex flex-col justify-between gap-md transition-transform duration-state-change hover:rotate-0">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-secondary text-[20px]" aria-hidden="true">push_pin</span>
+                <span class="font-mono text-mono-sm text-secondary tabular-nums" data-design-text-token="mono-sm">#03</span>
+              </div>
+              <p class="font-body text-body-lg text-on-surface-card text-pretty" data-design-text-token="body-lg">
+                “Surviving two hours in rain-soaked traffic already counts as hard work today.”
+              </p>
+              <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">— Taft Ave Regular</span>
+            </article>
+
+            <!-- Note 4 -->
+            <article class="bg-surface text-on-surface border border-outline-subtle rounded-md p-lg shadow-sm rotate-1 flex flex-col justify-between gap-md transition-transform duration-state-change hover:rotate-0">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">push_pin</span>
+                <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">#04</span>
+              </div>
+              <p class="font-body text-body-lg text-on-surface text-pretty" data-design-text-token="body-lg">
+                “You don&#39;t have to reply to anyone yet. Drink water first.”
+              </p>
+              <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">— Commonwealth Bus Rider</span>
+            </article>
+
+            <!-- Note 5 -->
+            <article class="bg-sky-blue text-on-sky-blue border border-outline-subtle rounded-md p-lg shadow-sm -rotate-1 flex flex-col justify-between gap-md transition-transform duration-state-change hover:rotate-0">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">push_pin</span>
+                <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">#05</span>
+              </div>
+              <p class="font-body text-body-lg text-on-sky-blue text-pretty" data-design-text-token="body-lg">
+                “Being exhausted after standing in line isn&#39;t laziness. Your body carried you home.”
+              </p>
+              <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">— MRT-3 Northbound</span>
+            </article>
+
+            <!-- Note 6 -->
+            <article class="bg-surface-card text-on-surface-card border border-outline-subtle rounded-md p-lg shadow-sm rotate-1 flex flex-col justify-between gap-md transition-transform duration-state-change hover:rotate-0">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-secondary text-[20px]" aria-hidden="true">push_pin</span>
+                <span class="font-mono text-mono-sm text-secondary tabular-nums" data-design-text-token="mono-sm">#06</span>
+              </div>
+              <p class="font-body text-body-lg text-on-surface-card text-pretty" data-design-text-token="body-lg">
+                “Leave the noise at the terminal. Tonight belongs to your peace.”
+              </p>
+              <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">— UV Express Passenger</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Feature Navigation Cards (4 Main Buttons) -->
+      <section class="max-w-6xl mx-auto px-md md:px-xl py-2xl flex flex-col gap-xl">
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Choose Your Next Stop</span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Where would you like to pause?</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-lg items-stretch">
+          <!-- Card 1: Mental Health Check-In -->
+          <a href="../check-in/MentalHealthCheckIn.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-surface-card text-on-surface-card border border-outline-subtle rounded-lg p-lg shadow-sm flex flex-col justify-between gap-lg transition-colors duration-state-change ease-state-change hover:border-secondary hover:bg-sky-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <header class="flex items-start justify-between gap-md">
+              <div class="w-12 h-12 rounded-full bg-sky-blue flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">psychology_alt</span>
+              </div>
+              <span class="material-symbols-outlined text-primary text-[24px]" aria-hidden="true">arrow_forward</span>
+            </header>
+            <div class="flex flex-col gap-xs">
+              <h3 class="font-headline text-headline-md text-on-surface-card" data-design-text-token="headline-md">Mental Health Check-In</h3>
+              <p class="font-body text-body-md text-on-surface-card text-pretty" data-design-text-token="body-md">
+                Log your current mood, rate your post-commute stress from 1 to 5, and validate what your body just endured.
+              </p>
+            </div>
+          </a>
+
+          <!-- Card 2: Digital Journal ("Exit Pass") -->
+          <a href="../journal/ExitPassJournal.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-surface-card text-on-surface-card border border-outline-subtle rounded-lg p-lg shadow-sm flex flex-col justify-between gap-lg transition-colors duration-state-change ease-state-change hover:border-secondary hover:bg-sky-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <header class="flex items-start justify-between gap-md">
+              <div class="w-12 h-12 rounded-full bg-sky-blue flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">confirmation_number</span>
+              </div>
+              <span class="material-symbols-outlined text-primary text-[24px]" aria-hidden="true">arrow_forward</span>
+            </header>
+            <div class="flex flex-col gap-xs">
+              <h3 class="font-headline text-headline-md text-on-surface-card" data-design-text-token="headline-md">Digital Journal (“Exit Pass”)</h3>
+              <p class="font-body text-body-md text-on-surface-card text-pretty" data-design-text-token="body-md">
+                Write a brief reflection on a vintage Philippine transit ticket and punch it as completed to close out your trip.
+              </p>
+            </div>
+          </a>
+
+          <!-- Card 3: Stress-Relief Activities & Self-Care -->
+          <a href="../activities/ActivitiesAndSelfCare.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-surface-card text-on-surface-card border border-outline-subtle rounded-lg p-lg shadow-sm flex flex-col justify-between gap-lg transition-colors duration-state-change ease-state-change hover:border-secondary hover:bg-sky-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <header class="flex items-start justify-between gap-md">
+              <div class="w-12 h-12 rounded-full bg-sky-blue flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">self_improvement</span>
+              </div>
+              <span class="material-symbols-outlined text-primary text-[24px]" aria-hidden="true">arrow_forward</span>
+            </header>
+            <div class="flex flex-col gap-xs">
+              <h3 class="font-headline text-headline-md text-on-surface-card" data-design-text-token="headline-md">Stress-Relief Activities &amp; Self-Care</h3>
+              <p class="font-body text-body-md text-on-surface-card text-pretty" data-design-text-token="body-md">
+                Flip calming flashcards, follow a 4-4-4-4 box breathing guide, and check off 10 gentle grounding habits.
+              </p>
+            </div>
+          </a>
+
+          <!-- Card 4: About Us -->
+          <a href="../about/AboutUs.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-surface-card text-on-surface-card border border-outline-subtle rounded-lg p-lg shadow-sm flex flex-col justify-between gap-lg transition-colors duration-state-change ease-state-change hover:border-secondary hover:bg-sky-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <header class="flex items-start justify-between gap-md">
+              <div class="w-12 h-12 rounded-full bg-sky-blue flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">menu_book</span>
+              </div>
+              <span class="material-symbols-outlined text-primary text-[24px]" aria-hidden="true">arrow_forward</span>
+            </header>
+            <div class="flex flex-col gap-xs">
+              <h3 class="font-headline text-headline-md text-on-surface-card" data-design-text-token="headline-md">About Us</h3>
+              <p class="font-body text-body-md text-on-surface-card text-pretty" data-design-text-token="body-md">
+                Read why Para Na Po exists, how the Philippine transit crisis affects mental health, and why recovery matters.
+              </p>
+            </div>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="border-t border-outline-subtle bg-surface-card py-lg">
+      <div class="max-w-6xl mx-auto px-md md:px-xl flex flex-col sm:flex-row items-center justify-between gap-md">
+        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-sm">
+          <span class="font-headline text-title-md text-on-surface whitespace-nowrap shrink-0" data-design-text-token="title-md">Para Na Po</span>
+          <span class="font-body text-body-md text-secondary" data-design-text-token="body-md">• Post-commute decompression for Filipino commuters.</span>
+        </div>
+        <span class="font-mono text-mono-sm text-secondary whitespace-nowrap shrink-0" data-design-text-token="mono-sm">Safe Pause • 2026</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden', !isHidden);
+        mobileMenu.classList.toggle('flex', isHidden);
+        menuBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+    }
+  </script>
+
+
+</body></html>

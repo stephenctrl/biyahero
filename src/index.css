@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+@theme {
+  /* Strict 5-Color Palette */
+  --color-surface: #F5EFEB;
+  --color-on-surface: #2F4156;
+  --color-surface-card: #FFFFFF;
+  --color-on-surface-card: #2F4156;
+  --color-sky-blue: #C8D9E6;
+  --color-on-sky-blue: #2F4156;
+  --color-primary: #2F4156;
+  --color-on-primary: #FFFFFF;
+  --color-secondary: #567C8D;
+  --color-on-secondary: #FFFFFF;
+  --color-outline: #567C8D;
+  --color-outline-subtle: #C8D9E6;
+
+  /* Border Radii */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  /* Font Families */
+  --font-display: "Playfair", Georgia, serif;
+  --font-headline: "Playfair", Georgia, serif;
+  --font-title: "Poppins", sans-serif;
+  --font-body: "Poppins", sans-serif;
+  --font-label: "Poppins", sans-serif;
+  --font-mono: "Spline Sans Mono", monospace;
+
+  /* Typography Scale */
+  --text-display-lg: 48px;
+  --text-display-lg--line-height: 56px;
+  --text-display-lg--letter-spacing: -0.5px;
+  --text-display-lg--font-weight: 700;
+
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 38px;
+  --text-display-lg-mobile--letter-spacing: -0.25px;
+  --text-display-lg-mobile--font-weight: 700;
+
+  --text-headline-lg: 36px;
+  --text-headline-lg--line-height: 44px;
+  --text-headline-lg--letter-spacing: -0.25px;
+  --text-headline-lg--font-weight: 600;
+
+  --text-headline-lg-mobile: 28px;
+  --text-headline-lg-mobile--line-height: 34px;
+  --text-headline-lg-mobile--letter-spacing: 0px;
+  --text-headline-lg-mobile--font-weight: 600;
+
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 32px;
+  --text-headline-md--letter-spacing: 0px;
+  --text-headline-md--font-weight: 600;
+
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 28px;
+  --text-title-lg--letter-spacing: 0px;
+  --text-title-lg--font-weight: 600;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 26px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 22px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.1px;
+  --text-label-lg--font-weight: 500;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.2px;
+  --text-label-sm--font-weight: 500;
+
+  --text-mono-sm: 12px;
+  --text-mono-sm--line-height: 16px;
+  --text-mono-sm--letter-spacing: 0.4px;
+  --text-mono-sm--font-weight: 500;
+
+  /* Transitions */
+  --transition-duration-state-change: 150ms;
+  --transition-duration-card-flip: 500ms;
+  --transition-duration-breath-cycle: 4000ms;
+  --ease-state-change: ease-out;
+  --ease-card-flip: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-breath-cycle: ease-in-out;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+  }
+}
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* 3D Flashcard Flip Utilities */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Ticket Punch & Stamp Animations */
+@keyframes ticket-punch-jolt {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  30% {
+    transform: translateY(2px) scale(0.992);
+  }
+  65% {
+    transform: translateY(-1px) scale(1.003);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes stamp-slam {
+  0% {
+    opacity: 0;
+    transform: rotate(-18deg) scale(1.65);
+  }
+  65% {
+    opacity: 1;
+    transform: rotate(-12deg) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-12deg) scale(1);
+  }
+}
+
+.animate-ticket-punch {
+  animation: ticket-punch-jolt 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-stamp-slam {
+  animation: stamp-slam 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes breath-ring-sweep {
+  from {
+    stroke-dashoffset: 678.58;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-breath-ring {
+  animation: breath-ring-sweep 4000ms linear forwards;
+}
+
+.breath-sphere-transition {
+  transition-property: transform, background-color, border-color, box-shadow;
+  transition-duration: 4000ms, 300ms, 300ms, 300ms;
+  transition-timing-function: ease-in-out, ease-out, ease-out, ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

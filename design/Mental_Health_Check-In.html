@@ -1,0 +1,412 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mental Health Check-In — Para Na Po</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7a5a75c630ffe546===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#F5EFEB',
+        'on-surface': '#2F4156',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#2F4156',
+        'sky-blue': '#C8D9E6',
+        'on-sky-blue': '#2F4156',
+        'primary': '#2F4156',
+        'on-primary': '#FFFFFF',
+        'secondary': '#567C8D',
+        'on-secondary': '#FFFFFF',
+        'outline': '#567C8D',
+        'outline-subtle': '#C8D9E6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-flip': '400ms',
+        'breath-cycle': '4000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-flip': '0ms',
+        'breath-cycle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-flip': 'cubic-bezier(0.2, 0, 0, 1)',
+        'breath-cycle': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wght@0,5..1200,500..700;1,5..1200,500..700&amp;family=Poppins:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <div class="min-h-screen flex flex-col bg-surface text-on-surface">
+
+    <!-- Global Sticky Navigation -->
+    <header class="sticky top-0 z-30 bg-surface-card border-b border-outline-subtle">
+      <div class="max-w-6xl mx-auto px-md md:px-xl h-16 flex items-center justify-between gap-md">
+        <a href="../home/Homepage.html" class="flex items-center gap-sm text-on-surface shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">
+          <span class="material-symbols-outlined text-secondary text-[24px]" aria-hidden="true">departure_board</span>
+          <span class="font-headline text-title-lg text-on-surface whitespace-nowrap" data-design-text-token="title-lg">Para Na Po</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-lg">
+          <a href="../home/Homepage.html" class="py-sm border-b-2 border-transparent font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="../check-in/MentalHealthCheckIn.html" aria-current="page" class="py-sm border-b-2 border-secondary font-label text-label-lg text-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Mental Health Check-In</span>
+          </a>
+          <a href="../journal/ExitPassJournal.html" class="py-sm border-b-2 border-transparent font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Digital Journal</span>
+          </a>
+          <a href="../activities/ActivitiesAndSelfCare.html" class="py-sm border-b-2 border-transparent font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Activities &amp; Self-Care</span>
+          </a>
+          <a href="../about/AboutUs.html" class="py-sm border-b-2 border-transparent font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">About Us</span>
+          </a>
+        </nav>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-subtle bg-surface text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <nav id="mobile-menu" aria-label="Mobile navigation" class="hidden md:hidden border-t border-outline-subtle bg-surface-card px-md py-md flex-col gap-sm">
+        <a href="../home/Homepage.html" class="px-md py-sm rounded-md font-label text-label-lg text-on-surface hover:bg-surface">Home</a>
+        <a href="../check-in/MentalHealthCheckIn.html" aria-current="page" class="px-md py-sm rounded-md bg-sky-blue font-label text-label-lg text-on-sky-blue">Mental Health Check-In</a>
+        <a href="../journal/ExitPassJournal.html" class="px-md py-sm rounded-md font-label text-label-lg text-on-surface hover:bg-surface">Digital Journal</a>
+        <a href="../activities/ActivitiesAndSelfCare.html" class="px-md py-sm rounded-md font-label text-label-lg text-on-surface hover:bg-surface">Activities &amp; Self-Care</a>
+        <a href="../about/AboutUs.html" class="px-md py-sm rounded-md font-label text-label-lg text-on-surface hover:bg-surface">About Us</a>
+      </nav>
+    </header>
+
+    <main class="flex-1 max-w-4xl w-full mx-auto px-md md:px-xl py-2xl flex flex-col gap-xl">
+      <!-- Page Header -->
+      <header class="flex flex-col gap-sm">
+        <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Post-Commute Wellness Tracker</span>
+        <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Mental Health Check-In</h1>
+        <p class="font-body text-body-lg text-on-surface max-w-prose text-pretty" data-design-text-token="body-lg">
+          Notice how your body and mind arrived today. There are no wrong answers — only honest data to help you decompress.
+        </p>
+      </header>
+
+      <!-- Section A: Daily Mood Tracker -->
+      <section class="bg-surface-card border border-outline-subtle rounded-lg p-lg md:p-xl shadow-sm flex flex-col gap-lg">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+          <div>
+            <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">SECTION A</span>
+            <h2 class="font-headline text-headline-md text-on-surface-card" data-design-text-token="headline-md">Daily Mood Tracker</h2>
+          </div>
+
+          <!-- Segmented Pill Selector -->
+          <div role="group" aria-label="Time of day" class="inline-flex p-xs rounded-full bg-surface border border-outline-subtle self-start min-w-0">
+            <button type="button" data-time-btn="Morning" class="time-pill px-sm sm:px-md py-xs rounded-full font-label text-label-sm sm:text-label-lg text-on-surface transition-colors duration-state-change">Morning</button>
+            <button type="button" data-time-btn="Afternoon" class="time-pill px-sm sm:px-md py-xs rounded-full font-label text-label-sm sm:text-label-lg text-on-surface transition-colors duration-state-change">Afternoon</button>
+            <button type="button" data-time-btn="Evening" aria-pressed="true" class="time-pill px-sm sm:px-md py-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm sm:text-label-lg transition-colors duration-state-change">Evening</button>
+          </div>
+        </div>
+
+        <!-- 6 Selectable Mood Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-md" role="radiogroup" aria-label="Select your current mood">
+          <button type="button" data-mood="Steady / Content" class="mood-card flex flex-col items-center justify-center gap-sm p-md rounded-lg border border-outline-subtle bg-surface text-on-surface text-center transition-colors duration-state-change hover:border-secondary">
+            <span class="material-symbols-outlined text-[32px] text-primary" aria-hidden="true">sentiment_very_satisfied</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Steady / Content</span>
+          </button>
+
+          <button type="button" data-mood="Light / Okay" aria-pressed="true" class="mood-card flex flex-col items-center justify-center gap-sm p-md rounded-lg border-2 border-secondary bg-sky-blue text-on-sky-blue text-center transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[32px] text-primary" aria-hidden="true">sentiment_satisfied</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Light / Okay</span>
+          </button>
+
+          <button type="button" data-mood="Neutral / Flat" class="mood-card flex flex-col items-center justify-center gap-sm p-md rounded-lg border border-outline-subtle bg-surface text-on-surface text-center transition-colors duration-state-change hover:border-secondary">
+            <span class="material-symbols-outlined text-[32px] text-primary" aria-hidden="true">sentiment_neutral</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Neutral / Flat</span>
+          </button>
+
+          <button type="button" data-mood="Stressed / Overwhelmed" class="mood-card flex flex-col items-center justify-center gap-sm p-md rounded-lg border border-outline-subtle bg-surface text-on-surface text-center transition-colors duration-state-change hover:border-secondary">
+            <span class="material-symbols-outlined text-[32px] text-primary" aria-hidden="true">sentiment_stressed</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Stressed / Overwhelmed</span>
+          </button>
+
+          <button type="button" data-mood="Sad / Heavy" class="mood-card flex flex-col items-center justify-center gap-sm p-md rounded-lg border border-outline-subtle bg-surface text-on-surface text-center transition-colors duration-state-change hover:border-secondary">
+            <span class="material-symbols-outlined text-[32px] text-primary" aria-hidden="true">sentiment_sad</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Sad / Heavy</span>
+          </button>
+
+          <button type="button" data-mood="Wired / Restless" class="mood-card flex flex-col items-center justify-center gap-sm p-md rounded-lg border border-outline-subtle bg-surface text-on-surface text-center transition-colors duration-state-change hover:border-secondary">
+            <span class="material-symbols-outlined text-[32px] text-primary" aria-hidden="true">bolt</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Wired / Restless</span>
+          </button>
+        </div>
+
+        <!-- Compact Quick Note Input -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs w-full">
+          <span class="font-label text-label-lg text-on-surface-card" data-design-text-token="label-lg">Quick reflection</span>
+          <input type="text" id="mood-note" placeholder="Jot a quick note..." class="w-full rounded-md bg-surface border border-outline-subtle px-md py-sm font-body text-body-md text-on-surface placeholder:text-primary focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none transition-colors duration-state-change">
+        </label>
+      </section>
+
+      <!-- Section B: Stress Level Assessment Scale (1–5) -->
+      <section class="bg-surface-card border border-outline-subtle rounded-lg p-lg md:p-xl shadow-sm flex flex-col gap-lg">
+        <div>
+          <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">SECTION B</span>
+          <h2 class="font-headline text-headline-md text-on-surface-card" data-design-text-token="headline-md">Stress Level Assessment Scale</h2>
+          <p class="font-body text-body-md text-secondary mt-xs" data-design-text-token="body-md">How intense does your stress feel right after the commute?</p>
+        </div>
+
+        <div class="flex flex-col gap-sm">
+          <div class="grid grid-cols-5 gap-sm" role="radiogroup" aria-label="Stress level from 1 to 5">
+            <button type="button" data-stress="1" class="stress-btn py-md rounded-md border border-outline-subtle bg-surface text-on-surface font-title text-title-lg tabular-nums transition-colors duration-state-change hover:border-secondary">1</button>
+            <button type="button" data-stress="2" class="stress-btn py-md rounded-md border border-outline-subtle bg-surface text-on-surface font-title text-title-lg tabular-nums transition-colors duration-state-change hover:border-secondary">2</button>
+            <button type="button" data-stress="3" aria-pressed="true" class="stress-btn py-md rounded-md border-2 border-primary bg-secondary text-on-secondary font-title text-title-lg tabular-nums transition-colors duration-state-change">3</button>
+            <button type="button" data-stress="4" class="stress-btn py-md rounded-md border border-outline-subtle bg-surface text-on-surface font-title text-title-lg tabular-nums transition-colors duration-state-change hover:border-secondary">4</button>
+            <button type="button" data-stress="5" class="stress-btn py-md rounded-md border border-outline-subtle bg-surface text-on-surface font-title text-title-lg tabular-nums transition-colors duration-state-change hover:border-secondary">5</button>
+          </div>
+          <div class="flex items-center justify-between gap-md">
+            <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">1 = Calm and unbothered</span>
+            <span class="font-label text-label-sm text-secondary text-right" data-design-text-token="label-sm">5 = Overwhelmed or near burnout</span>
+          </div>
+        </div>
+
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-xs w-full">
+          <span class="font-label text-label-lg text-on-surface-card" data-design-text-token="label-lg">Primary stress driver</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-3 text-primary text-[20px] pointer-events-none" aria-hidden="true">edit_note</span>
+            <input type="text" id="stress-driver" placeholder="What is one thing driving your stress today?" class="w-full rounded-md bg-surface border border-outline-subtle pl-10 pr-md py-sm font-body text-body-md text-on-surface placeholder:text-primary focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none transition-colors duration-state-change">
+          </div>
+        </label>
+      </section>
+
+      <!-- Section C: Post-Commute Emotional Validation (5-Point Likert Scale) -->
+      <section class="bg-surface-card border border-outline-subtle rounded-lg p-lg md:p-xl shadow-sm flex flex-col gap-lg">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-sm">
+          <div>
+            <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">SECTION C</span>
+            <h2 class="font-headline text-headline-md text-on-surface-card" data-design-text-token="headline-md">Post-Commute Emotional Validation</h2>
+          </div>
+          <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">1 = Strongly Disagree • 5 = Strongly Agree</span>
+        </div>
+
+        <div class="flex flex-col divide-y divide-outline-subtle">
+          <!-- Statement 1 -->
+          <div class="py-md flex flex-col md:flex-row md:items-center justify-between gap-md">
+            <p class="font-body text-body-md text-on-surface-card max-w-md text-pretty" data-design-text-token="body-md">
+              My commute today left me more physically drained than I expected.
+            </p>
+            <div class="flex items-center gap-sm shrink-0" role="radiogroup" aria-label="Statement 1 rating">
+              <button type="button" data-likert-row="1" data-val="1" class="likert-btn w-10 h-10 rounded-full border border-outline-subtle bg-surface font-label text-label-lg text-on-surface tabular-nums">1</button>
+              <button type="button" data-likert-row="1" data-val="2" class="likert-btn w-10 h-10 rounded-full border border-outline-subtle bg-surface font-label text-label-lg text-on-surface tabular-nums">2</button>
+              <button type="button" data-likert-row="1" data-val="3" class="likert-btn w-10 h-10 rounded-full border border-outline-subtle bg-surface font-label text-label-lg text-on-surface tabular-nums">3</button>
+              <button type="button" data-likert-row="1" data-val="4" aria-pressed="true" class="likert-btn w-10 h-10 rounded-full border-2 border-primary bg-primary font-label text-label-lg text-on-primary tabular-nums">4</button>
+              <button type="button" data-likert-row="1" data-val="5" class="likert-btn w-10 h-10 rounded-full border border-outline-subtle bg-surface font-label text-label-lg text-on-surface tabular-nums">5</button>
+            </div>
+          </div>
+
+          <!-- Statement 2 -->
+          <div class="py-md flex flex-col md:flex-row md:items-center justify-between gap-md">
+            <p class="font-body text-body-md text-on-surface-card max-w-md text-pretty" data-design-text-token="body-md">
+              I still feel overstimulated from the noise, crowd, or waiting time.
+            </p>
+            <div class="flex items-center gap-sm shrink-0" role="radiogroup" aria-label="Statement 2 rating">
+              <button type="button" data-likert-row="2" data-val="1" class="likert-btn w-10 h-10 rounded-full border border-outline-subtle bg-surface font-label text-label-lg text-on-surface tabular-nums">1</button>
+              <button type="button" data-likert-row="2" data-val="2" class="likert-btn w-10 h-10 rounded-full border border-outline-subtle bg-surface font-label text-label-lg text-on-surface tabular-nums">2</button>
+              <button type="button" data-likert-row="2" data-val="3" aria-pressed="true" class="likert-btn w-10 h-10 rounded-full border-2 border-primary bg-primary font-label text-label-lg text-on-primary tabular-nums">3</button>
+              <button type="button" data-likert-row="2" data-val="4" class="likert-btn w-10 h-10 rounded-full border border-outline-subtle bg-surface font-label text-label-lg text-on-surface tabular-nums">4</button>
+              <button type="button" data-likert-row="2" data-val="5" class="likert-btn w-10 h-10 rounded-full border border-outline-subtle bg-surface font-label text-label-lg text-on-surface tabular-nums">5</button>
+            </div>
+          </div>
+
+          <!-- Statement 3 -->
+          <div class="py-md flex flex-col md:flex-row md:items-center justify-between gap-md">
+            <p class="font-body text-body-md text-on-surface-card max-w-md text-pretty" data-design-text-token="body-md">
+              I deserve a few quiet minutes before jumping into chores or work.
+            </p>
+            <div class="flex items-center gap-sm shrink-0" role="radiogroup" aria-label="Statement 3 rating">
+              <button type="button" data-likert-row="3" data-val="1" class="likert-btn w-10 h-10 rounded-full border border-outline-subtle bg-surface font-label text-label-lg text-on-surface tabular-nums">1</button>
+              <button type="button" data-likert-row="3" data-val="2" class="likert-btn w-10 h-10 rounded-full border border-outline-subtle bg-surface font-label text-label-lg text-on-surface tabular-nums">2</button>
+              <button type="button" data-likert-row="3" data-val="3" class="likert-btn w-10 h-10 rounded-full border border-outline-subtle bg-surface font-label text-label-lg text-on-surface tabular-nums">3</button>
+              <button type="button" data-likert-row="3" data-val="4" class="likert-btn w-10 h-10 rounded-full border border-outline-subtle bg-surface font-label text-label-lg text-on-surface tabular-nums">4</button>
+              <button type="button" data-likert-row="3" data-val="5" aria-pressed="true" class="likert-btn w-10 h-10 rounded-full border-2 border-primary bg-primary font-label text-label-lg text-on-primary tabular-nums">5</button>
+            </div>
+          </div>
+
+          <!-- Statement 4 -->
+          <div class="py-md flex flex-col md:flex-row md:items-center justify-between gap-md">
+            <p class="font-body text-body-md text-on-surface-card max-w-md text-pretty" data-design-text-token="body-md">
+              I am carrying frustration that belongs to the transit system, not to me.
+            </p>
+            <div class="flex items-center gap-sm shrink-0" role="radiogroup" aria-label="Statement 4 rating">
+              <button type="button" data-likert-row="4" data-val="1" class="likert-btn w-10 h-10 rounded-full border border-outline-subtle bg-surface font-label text-label-lg text-on-surface tabular-nums">1</button>
+              <button type="button" data-likert-row="4" data-val="2" class="likert-btn w-10 h-10 rounded-full border border-outline-subtle bg-surface font-label text-label-lg text-on-surface tabular-nums">2</button>
+              <button type="button" data-likert-row="4" data-val="3" class="likert-btn w-10 h-10 rounded-full border border-outline-subtle bg-surface font-label text-label-lg text-on-surface tabular-nums">3</button>
+              <button type="button" data-likert-row="4" data-val="4" aria-pressed="true" class="likert-btn w-10 h-10 rounded-full border-2 border-primary bg-primary font-label text-label-lg text-on-primary tabular-nums">4</button>
+              <button type="button" data-likert-row="4" data-val="5" class="likert-btn w-10 h-10 rounded-full border border-outline-subtle bg-surface font-label text-label-lg text-on-surface tabular-nums">5</button>
+            </div>
+          </div>
+
+          <!-- Statement 5 -->
+          <div class="py-md flex flex-col md:flex-row md:items-center justify-between gap-md">
+            <p class="font-body text-body-md text-on-surface-card max-w-md text-pretty" data-design-text-token="body-md">
+              Right now, I am safe and allowed to slow down.
+            </p>
+            <div class="flex items-center gap-sm shrink-0" role="radiogroup" aria-label="Statement 5 rating">
+              <button type="button" data-likert-row="5" data-val="1" class="likert-btn w-10 h-10 rounded-full border border-outline-subtle bg-surface font-label text-label-lg text-on-surface tabular-nums">1</button>
+              <button type="button" data-likert-row="5" data-val="2" class="likert-btn w-10 h-10 rounded-full border border-outline-subtle bg-surface font-label text-label-lg text-on-surface tabular-nums">2</button>
+              <button type="button" data-likert-row="5" data-val="3" class="likert-btn w-10 h-10 rounded-full border border-outline-subtle bg-surface font-label text-label-lg text-on-surface tabular-nums">3</button>
+              <button type="button" data-likert-row="5" data-val="4" class="likert-btn w-10 h-10 rounded-full border border-outline-subtle bg-surface font-label text-label-lg text-on-surface tabular-nums">4</button>
+              <button type="button" data-likert-row="5" data-val="5" aria-pressed="true" class="likert-btn w-10 h-10 rounded-full border-2 border-primary bg-primary font-label text-label-lg text-on-primary tabular-nums">5</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="checkin-saved-banner" class="hidden rounded-md bg-sky-blue border border-secondary p-md flex items-center gap-sm text-on-sky-blue">
+          <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">check_circle</span>
+          <span class="font-body text-body-md" data-design-text-token="body-md">Your check-in is saved. Thank you for pausing to listen to yourself today.</span>
+        </div>
+
+        <div class="flex items-center justify-end pt-sm">
+          <button id="save-checkin-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-sm px-xl py-md rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <span data-design-text-token="label-lg">Save Check-In</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="border-t border-outline-subtle bg-surface-card py-lg">
+      <div class="max-w-6xl mx-auto px-md md:px-xl flex flex-col sm:flex-row items-center justify-between gap-md">
+        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-sm">
+          <span class="font-headline text-title-md text-on-surface whitespace-nowrap shrink-0" data-design-text-token="title-md">Para Na Po</span>
+          <span class="font-body text-body-md text-secondary" data-design-text-token="body-md">• Post-commute decompression for Filipino commuters.</span>
+        </div>
+        <span class="font-mono text-mono-sm text-secondary whitespace-nowrap shrink-0" data-design-text-token="mono-sm">Safe Pause • 2026</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden', !isHidden);
+        mobileMenu.classList.toggle('flex', isHidden);
+        menuBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+    }
+
+    document.querySelectorAll('.time-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.time-pill').forEach((b) => {
+          b.classList.remove('bg-secondary', 'text-on-secondary');
+          b.classList.add('text-on-surface');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('bg-secondary', 'text-on-secondary');
+        btn.classList.remove('text-on-surface');
+        btn.setAttribute('aria-pressed', 'true');
+      });
+    });
+
+    document.querySelectorAll('.mood-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.mood-card').forEach((c) => {
+          c.classList.remove('border-2', 'border-secondary', 'bg-sky-blue', 'text-on-sky-blue');
+          c.classList.add('border', 'border-outline-subtle', 'bg-surface', 'text-on-surface');
+          c.setAttribute('aria-pressed', 'false');
+        });
+        card.classList.add('border-2', 'border-secondary', 'bg-sky-blue', 'text-on-sky-blue');
+        card.classList.remove('border', 'border-outline-subtle', 'bg-surface', 'text-on-surface');
+        card.setAttribute('aria-pressed', 'true');
+      });
+    });
+
+    document.querySelectorAll('.stress-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.stress-btn').forEach((b) => {
+          b.classList.remove('border-2', 'border-primary', 'bg-secondary', 'text-on-secondary');
+          b.classList.add('border', 'border-outline-subtle', 'bg-surface', 'text-on-surface');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('border-2', 'border-primary', 'bg-secondary', 'text-on-secondary');
+        btn.classList.remove('border', 'border-outline-subtle', 'bg-surface', 'text-on-surface');
+        btn.setAttribute('aria-pressed', 'true');
+      });
+    });
+
+    document.querySelectorAll('.likert-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const row = btn.getAttribute('data-likert-row');
+        document.querySelectorAll(`.likert-btn[data-likert-row="${row}"]`).forEach((b) => {
+          b.classList.remove('border-2', 'border-primary', 'bg-primary', 'text-on-primary');
+          b.classList.add('border', 'border-outline-subtle', 'bg-surface', 'text-on-surface');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('border-2', 'border-primary', 'bg-primary', 'text-on-primary');
+        btn.classList.remove('border', 'border-outline-subtle', 'bg-surface', 'text-on-surface');
+        btn.setAttribute('aria-pressed', 'true');
+      });
+    });
+
+    const saveBtn = document.getElementById('save-checkin-btn');
+    const savedBanner = document.getElementById('checkin-saved-banner');
+    if (saveBtn && savedBanner) {
+      saveBtn.addEventListener('click', () => {
+        savedBanner.classList.remove('hidden');
+      });
+    }
+  </script>
+
+
+</body></html>
