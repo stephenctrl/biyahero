@@ -33,13 +33,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   res.setHeader('Cache-Control', 'no-store');
 
   const token = extractBearerToken(req.headers?.authorization);
-  console.log('Secret check:', {
-    hasEnv: Boolean(process.env.SESSION_SECRET),
-    length: process.env.SESSION_SECRET?.trim().length ?? 0,
-    prefix: (process.env.SESSION_SECRET?.trim() || 'FALLBACK').slice(0, 4),
-  });
   const session = token ? verifySessionToken(token) : null;
-  console.log({ authHeader: req.headers?.authorization, token, session });
   if (!session) {
     return res.status(401).json({ error: 'Sign in required to access account journal.' });
   }
