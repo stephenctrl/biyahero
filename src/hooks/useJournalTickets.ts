@@ -1,19 +1,18 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { INITIAL_JOURNAL_TICKETS } from '../data/content';
 import type { JournalTicket } from '../types';
 
 const JOURNAL_STORAGE_KEY = 'parana_journal_tickets_v1';
 
 function readGuestTickets(): JournalTicket[] {
-  if (typeof window === 'undefined') return INITIAL_JOURNAL_TICKETS;
+  if (typeof window === 'undefined') return [];
   try {
     const raw = window.localStorage.getItem(JOURNAL_STORAGE_KEY);
-    if (!raw) return INITIAL_JOURNAL_TICKETS;
+    if (!raw) return [];
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : INITIAL_JOURNAL_TICKETS;
+    return Array.isArray(parsed) ? parsed : [];
   } catch {
-    return INITIAL_JOURNAL_TICKETS;
+    return [];
   }
 }
 

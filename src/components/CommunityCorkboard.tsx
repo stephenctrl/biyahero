@@ -1,23 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { CORKBOARD_NOTES } from '../data/content';
 import { pickRandomNotes } from '../lib/communityValidation';
 import type { CommunityNote } from '../types';
 
-const FALLBACK_SEED_NOTES: CommunityNote[] = CORKBOARD_NOTES.map((item, idx) => ({
-  id: `seed-note-${idx + 1}`,
-  quote: item.quote,
-  author: item.author,
-  variant: item.variant,
-  tilt: item.tilt,
-  isHeadline: item.isHeadline,
-}));
-
 export function CommunityCorkboard() {
   const { user } = useAuth();
-  const [notes, setNotes] = useState<CommunityNote[]>(() =>
-    pickRandomNotes(FALLBACK_SEED_NOTES, 6)
-  );
+  const [notes, setNotes] = useState<CommunityNote[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
   const [isShuffling, setIsShuffling] = useState(false);
   const [isComposerOpen, setIsComposerOpen] = useState(false);
   const [quoteText, setQuoteText] = useState('');
@@ -29,27 +18,26 @@ export function CommunityCorkboard() {
   const loadRandomNotes = async (ensureId?: string) => {
     setIsShuffling(true);
     try {
-      const res = await fetch('/api/community-notes');
+      const res = await fetch('/api/community-notes', { cache: 'no-store' });
       if (!res.ok) return;
       const data = (await res.json()) as { notes?: CommunityNote[] };
-      if (data.notes && data.notes.length > 0) {
-        if (ensureId) {
-          setNotes((prev) => {
-            const merged = [
-              ...data.notes!,
-              ...prev.filter((item) => !data.notes!.some((n) => n.id === item.id)),
-            ];
-            return pickRandomNotes(merged, 6, ensureId);
-          });
-        } else {
-          setNotes(data.notes.slice(0, 6));
-        }
+      const nextNotes = Array.isArray(data.notes) ? data.notes : [];
+      if (ensureId) {
+        setNotes((prev) => {
+          const merged = [
+            ...nextNotes,
+            ...prev.filter((item) => !nextNotes.some((n) => n.id === item.id)),
+          ];
+          return pickRandomNotes(merged, 6, ensureId);
+        });
+      } else {
+        setNotes(nextNotes.slice(0, 6));
       }
     } catch {
-      // Fall back to local random draw if offline
       setNotes((prev) => pickRandomNotes(prev, 6, ensureId));
     } finally {
       setIsShuffling(false);
+      setIsLoading(false);
     }
   };
 
@@ -75,7 +63,9 @@ export function CommunityCorkboard() {
 
     const trimmedQuote = quoteText.trim();
     if (trimmedQuote.length < 3) {
-      setFormError('Please write at least a short comforting line (3+ characters).');
+      setFormError(
+        'Please write at least a short comforting line (3+ characters).'
+      );
       return;
     }
 
@@ -136,7 +126,7 @@ export function CommunityCorkboard() {
             <button
               type="button"
               onClick={() => void loadRandomNotes()}
-              disabled={isShuffling}
+              disabled={isShuffling || notes.length === 0}
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface border border-outline-subtle text-on-surface font-label text-label-sm whitespace-nowrap shrink-0 hover:bg-sky-blue disabled:opacity-60 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
             >
               <span
@@ -252,59 +242,80 @@ export function CommunityCorkboard() {
           </form>
         )}
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
-          {notes.map((note, idx) => {
-            const cardColors =
-              note.variant === 'sky'
-                ? 'bg-sky-blue text-on-sky-blue border-outline'
-                : note.variant === 'surface'
-                ? 'bg-surface text-on-surface border-outline-subtle'
-                : 'bg-surface-card text-on-surface-card border-outline-subtle';
-            const metaColor =
-              note.variant === 'card' ? 'text-secondary' : 'text-primary';
-            const tiltClass = note.tilt === 'left' ? '-rotate-1' : 'rotate-1';
-            const noteNumber = `#${String(idx + 1).padStart(2, '0')}`;
+        {isLoading ? (
+          <div className="bg-surface border border-outline-subtle rounded-lg p-8 text-center">
+            <p className="font-body text-body-md text-secondary">
+              Loading community corkboard notes...
+            </p>
+          </div>
+        ) : notes.length === 0 ? (
+          <div className="bg-surface border border-dashed border-outline-subtle rounded-lg p-8 text-center flex flex-col items-center gap-2">
+            <span
+              className="material-symbols-outlined text-secondary text-[28px]"
+              aria-hidden="true"
+            >
+              push_pin
+            </span>
+            <p className="font-body text-body-md text-secondary">
+              No notes pinned yet. Leave the first comforting reminder for the
+              next passenger.
+            </p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+            {notes.map((note, idx) => {
+              const cardColors =
+                note.variant === 'sky'
+                  ? 'bg-sky-blue text-on-sky-blue border-outline'
+                  : note.variant === 'surface'
+                  ? 'bg-surface text-on-surface border-outline-subtle'
+                  : 'bg-surface-card text-on-surface-card border-outline-subtle';
+              const metaColor =
+                note.variant === 'card' ? 'text-secondary' : 'text-primary';
+              const tiltClass = note.tilt === 'left' ? '-rotate-1' : 'rotate-1';
+              const noteNumber = `#${String(idx + 1).padStart(2, '0')}`;
 
-            return (
-              <article
-                key={note.id}
-                className={`${cardColors} border rounded-md p-6 shadow-sm ${tiltClass} flex flex-col justify-between gap-4 transition-transform duration-state-change hover:rotate-0 hover:-translate-y-1`}
-              >
-                <div className="flex items-center justify-between">
-                  <span
-                    className={`material-symbols-outlined ${metaColor} text-[20px]`}
-                    aria-hidden="true"
-                  >
-                    push_pin
-                  </span>
-                  <span
-                    className={`font-mono text-mono-sm ${metaColor} tabular-nums`}
-                  >
-                    {noteNumber}
-                  </span>
-                </div>
-                <p
-                  className={
-                    note.isHeadline
-                      ? 'font-headline text-headline-md text-on-sky-blue text-pretty'
-                      : `font-body text-body-lg ${
-                          note.variant === 'sky'
-                            ? 'text-on-sky-blue'
-                            : note.variant === 'surface'
-                            ? 'text-on-surface'
-                            : 'text-on-surface-card'
-                        } text-pretty`
-                  }
+              return (
+                <article
+                  key={note.id}
+                  className={`${cardColors} border rounded-md p-6 shadow-sm ${tiltClass} flex flex-col justify-between gap-4 transition-transform duration-state-change hover:rotate-0 hover:-translate-y-1`}
                 >
-                  {note.quote}
-                </p>
-                <span className={`font-label text-label-sm ${metaColor}`}>
-                  {note.author}
-                </span>
-              </article>
-            );
-          })}
-        </div>
+                  <div className="flex items-center justify-between">
+                    <span
+                      className={`material-symbols-outlined ${metaColor} text-[20px]`}
+                      aria-hidden="true"
+                    >
+                      push_pin
+                    </span>
+                    <span
+                      className={`font-mono text-mono-sm ${metaColor} tabular-nums`}
+                    >
+                      {noteNumber}
+                    </span>
+                  </div>
+                  <p
+                    className={
+                      note.isHeadline
+                        ? 'font-headline text-headline-md text-on-sky-blue text-pretty'
+                        : `font-body text-body-lg ${
+                            note.variant === 'sky'
+                              ? 'text-on-sky-blue'
+                              : note.variant === 'surface'
+                              ? 'text-on-surface'
+                              : 'text-on-surface-card'
+                          } text-pretty`
+                    }
+                  >
+                    {note.quote}
+                  </p>
+                  <span className={`font-label text-label-sm ${metaColor}`}>
+                    {note.author}
+                  </span>
+                </article>
+              );
+            })}
+          </div>
+        )}
       </div>
     </section>
   );

@@ -1,4 +1,3 @@
-import { CORKBOARD_NOTES, INITIAL_COMMUNITY_PINS } from '../data/content.ts';
 import type { CommunityNote, CommunityPin } from '../types.ts';
 import {
   mapNoteToRow,
@@ -16,27 +15,16 @@ declare global {
   var _memoryCommunityNotes: CommunityNote[] | undefined;
 }
 
-function getSeedNotes(): CommunityNote[] {
-  return CORKBOARD_NOTES.map((item, idx) => ({
-    id: `seed-note-${idx + 1}`,
-    quote: item.quote,
-    author: item.author,
-    variant: item.variant,
-    tilt: item.tilt,
-    isHeadline: item.isHeadline,
-  }));
-}
-
 function getMemoryPins(): CommunityPin[] {
   if (!globalThis._memoryCommunityPins) {
-    globalThis._memoryCommunityPins = [...INITIAL_COMMUNITY_PINS];
+    globalThis._memoryCommunityPins = [];
   }
   return globalThis._memoryCommunityPins;
 }
 
 function getMemoryNotes(): CommunityNote[] {
   if (!globalThis._memoryCommunityNotes) {
-    globalThis._memoryCommunityNotes = getSeedNotes();
+    globalThis._memoryCommunityNotes = [];
   }
   return globalThis._memoryCommunityNotes;
 }
@@ -62,15 +50,7 @@ export async function listRecentCommunityPins(limit = 4): Promise<{
       }
     } else {
       const dbPins = ((data ?? []) as CommunityPinRow[]).map(mapRowToPin);
-      if (dbPins.length >= limit) {
-        return { configured: true, pins: dbPins.slice(0, limit) };
-      }
-      const seenIds = new Set(dbPins.map((p) => p.id));
-      const filled = [
-        ...dbPins,
-        ...INITIAL_COMMUNITY_PINS.filter((seed) => !seenIds.has(seed.id)),
-      ].slice(0, limit);
-      return { configured: true, pins: filled };
+      return { configured: true, pins: dbPins.slice(0, limit) };
     }
   }
 
@@ -135,15 +115,10 @@ export async function listRandomCommunityNotes(
       }
     } else {
       const dbNotes = ((data ?? []) as CommunityNoteRow[]).map(mapRowToNote);
-      const seenIds = new Set(dbNotes.map((n) => n.id));
-      const pool =
-        dbNotes.length >= limit
-          ? dbNotes
-          : [...dbNotes, ...getSeedNotes().filter((s) => !seenIds.has(s.id))];
       return {
         configured: true,
-        notes: pickRandomNotes(pool, limit, ensureId),
-        totalCount: pool.length,
+        notes: pickRandomNotes(dbNotes, limit, ensureId),
+        totalCount: dbNotes.length,
       };
     }
   }

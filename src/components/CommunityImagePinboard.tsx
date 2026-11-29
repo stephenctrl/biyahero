@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { INITIAL_COMMUNITY_PINS } from '../data/content';
 import type { CommunityPin } from '../types';
 
 function compressImageToDataUrl(file: File): Promise<string> {
@@ -49,7 +48,8 @@ function formatPinDate(iso: string): string {
 
 export function CommunityImagePinboard() {
   const { user } = useAuth();
-  const [pins, setPins] = useState<CommunityPin[]>(INITIAL_COMMUNITY_PINS);
+  const [pins, setPins] = useState<CommunityPin[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
   const [selectedPin, setSelectedPin] = useState<CommunityPin | null>(null);
   const [isComposerOpen, setIsComposerOpen] = useState(false);
@@ -62,18 +62,25 @@ export function CommunityImagePinboard() {
 
   useEffect(() => {
     let active = true;
-    fetch('/api/community-pins')
+    fetch('/api/community-pins', { cache: 'no-store' })
       .then(async (res) => {
         if (!res.ok) return null;
         return (await res.json()) as { pins?: CommunityPin[] };
       })
       .then((data) => {
-        if (active && data?.pins && data.pins.length > 0) {
-          setPins(data.pins.slice(0, 4));
+        if (active) {
+          setPins(Array.isArray(data?.pins) ? data.pins.slice(0, 4) : []);
         }
       })
       .catch(() => {
-        // Keep seeded pinboard photos if offline
+        if (active) {
+          setPins([]);
+        }
+      })
+      .finally(() => {
+        if (active) {
+          setIsLoading(false);
+        }
       });
     return () => {
       active = false;
@@ -133,7 +140,8 @@ export function CommunityImagePinboard() {
         body: JSON.stringify({
           imageUrl: photoDataUrl,
           caption: trimmedCaption,
-          authorLabel: authorLabel.trim() || (user ? `@${user.username}` : 'Commuter'),
+          authorLabel:
+            authorLabel.trim() || (user ? `@${user.username}` : 'Commuter'),
         }),
       });
       const data = (await res.json()) as { pin?: CommunityPin; error?: string };
@@ -142,7 +150,9 @@ export function CommunityImagePinboard() {
         return;
       }
 
-      setPins((prev) => [data.pin!, ...prev.filter((p) => p.id !== data.pin!.id)].slice(0, 4));
+      setPins((prev) =>
+        [data.pin!, ...prev.filter((p) => p.id !== data.pin!.id)].slice(0, 4)
+      );
       setPhotoDataUrl('');
       setCaption('');
       setAuthorLabel('');
@@ -182,62 +192,94 @@ export function CommunityImagePinboard() {
           </button>
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
-          {pins.slice(0, 4).map((pin) => {
-            const hasFailed = Boolean(failedImages[pin.id]);
-            return (
-              <button
-                key={pin.id}
-                type="button"
-                onClick={() => setSelectedPin(pin)}
-                className="group text-left bg-surface border border-outline-subtle rounded-lg p-2.5 flex flex-col gap-2 transition-colors hover:border-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+        {isLoading ? (
+          <div className="w-full min-h-[260px] rounded-lg bg-surface border border-outline-subtle flex items-center justify-center p-6 text-center">
+            <p className="font-body text-body-md text-secondary">
+              Loading recent commuter photos...
+            </p>
+          </div>
+        ) : pins.length === 0 ? (
+          <div className="w-full min-h-[260px] rounded-lg bg-surface border border-dashed border-outline-subtle flex flex-col items-center justify-center gap-3 p-6 text-center">
+            <div className="w-12 h-12 rounded-full bg-sky-blue flex items-center justify-center text-primary">
+              <span
+                className="material-symbols-outlined text-[24px]"
+                aria-hidden="true"
               >
-                <div className="w-full aspect-[4/3] rounded-md overflow-hidden bg-sky-blue/40 border border-outline-subtle">
-                  {!hasFailed ? (
-                    <img
-                      src={pin.imageUrl}
-                      alt={pin.caption}
-                      referrerPolicy="no-referrer"
-                      onError={() =>
-                        setFailedImages((prev) => ({ ...prev, [pin.id]: true }))
-                      }
-                      className="w-full h-full object-cover transition-transform duration-200 group-hover:scale-[1.02]"
-                    />
-                  ) : (
-                    <div className="w-full h-full flex flex-col items-center justify-center gap-1 p-2 text-center text-secondary">
-                      <span
-                        className="material-symbols-outlined text-[24px]"
-                        aria-hidden="true"
-                      >
-                        photo_camera
-                      </span>
-                      <span className="font-label text-label-sm">
-                        Commuter snapshot
+                photo_library
+              </span>
+            </div>
+            <p className="font-body text-body-md text-secondary max-w-xs text-pretty">
+              No commuter snapshots pinned yet. Share the first moment from your
+              ride.
+            </p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 gap-3">
+            {pins.slice(0, 4).map((pin) => {
+              const hasFailed = Boolean(failedImages[pin.id]);
+              return (
+                <button
+                  key={pin.id}
+                  type="button"
+                  onClick={() => setSelectedPin(pin)}
+                  className="group text-left bg-surface border border-outline-subtle rounded-lg p-2.5 flex flex-col gap-2 transition-colors hover:border-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                >
+                  <div className="w-full aspect-[4/3] rounded-md overflow-hidden bg-sky-blue/40 border border-outline-subtle">
+                    {!hasFailed ? (
+                      <img
+                        src={pin.imageUrl}
+                        alt={pin.caption}
+                        referrerPolicy="no-referrer"
+                        onError={() =>
+                          setFailedImages((prev) => ({
+                            ...prev,
+                            [pin.id]: true,
+                          }))
+                        }
+                        className="w-full h-full object-cover transition-transform duration-200 group-hover:scale-[1.02]"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex flex-col items-center justify-center gap-1 p-2 text-center text-secondary">
+                        <span
+                          className="material-symbols-outlined text-[24px]"
+                          aria-hidden="true"
+                        >
+                          photo_camera
+                        </span>
+                        <span className="font-label text-label-sm">
+                          Commuter snapshot
+                        </span>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="flex flex-col gap-1 px-0.5">
+                    <p className="font-body text-body-md text-on-surface line-clamp-2">
+                      {pin.caption}
+                    </p>
+                    <div className="flex items-center gap-1.5 font-label text-label-sm text-secondary truncate">
+                      <span className="truncate">{pin.authorLabel}</span>
+                      <span aria-hidden="true">·</span>
+                      <span className="shrink-0 tabular-nums">
+                        {formatPinDate(pin.createdAt)}
                       </span>
                     </div>
-                  )}
-                </div>
-
-                <div className="flex flex-col gap-1 px-0.5">
-                  <p className="font-body text-body-md text-on-surface line-clamp-2">
-                    {pin.caption}
-                  </p>
-                  <div className="flex items-center gap-1.5 font-label text-label-sm text-secondary truncate">
-                    <span className="truncate">{pin.authorLabel}</span>
-                    <span aria-hidden="true">·</span>
-                    <span className="shrink-0 tabular-nums">
-                      {formatPinDate(pin.createdAt)}
-                    </span>
                   </div>
-                </div>
-              </button>
-            );
-          })}
-        </div>
+                </button>
+              );
+            })}
+          </div>
+        )}
 
         <div className="pt-1 flex items-center justify-between gap-4 border-t border-outline-subtle">
           <span className="font-label text-label-sm text-secondary">
-            Showing the 4 most recent photos shared by commuters
+            {pins.length === 0
+              ? 'Share a photo from your commute to start the pinboard'
+              : `Showing the ${
+                  pins.length === 1
+                    ? 'most recent photo'
+                    : `${pins.length} most recent photos`
+                } shared by commuters`}
           </span>
           <span className="font-mono text-mono-sm text-secondary tabular-nums whitespace-nowrap shrink-0">
             PINBOARD
@@ -272,7 +314,10 @@ export function CommunityImagePinboard() {
                 aria-label="Close photo upload dialog"
                 className="inline-flex items-center justify-center w-9 h-9 rounded-full text-secondary hover:bg-sky-blue hover:text-primary transition-colors"
               >
-                <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
+                <span
+                  className="material-symbols-outlined text-[20px]"
+                  aria-hidden="true"
+                >
                   close
                 </span>
               </button>
@@ -386,7 +431,10 @@ export function CommunityImagePinboard() {
                 aria-label="Close photo preview"
                 className="inline-flex items-center justify-center w-9 h-9 rounded-full text-secondary hover:bg-sky-blue hover:text-primary transition-colors"
               >
-                <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
+                <span
+                  className="material-symbols-outlined text-[20px]"
+                  aria-hidden="true"
+                >
                   close
                 </span>
               </button>
