@@ -34,6 +34,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
 
   const token = extractBearerToken(req.headers?.authorization);
   const session = token ? verifySessionToken(token) : null;
+  console.log({ authHeader: req.headers?.authorization, token, session });
   if (!session) {
     return res.status(401).json({ error: 'Sign in required to access account journal.' });
   }
