@@ -8,6 +8,7 @@ import type { JournalTicket } from '../types';
 export function JournalPage() {
   const { user, openAuthModal, signOut } = useAuth();
   const [promptIndex, setPromptIndex] = useState(0);
+  const [bannerBgError, setBannerBgError] = useState(false);
   const [entryText, setEntryText] = useState('');
   const [isPunched, setIsPunched] = useState(false);
   const [punchAnimKey, setPunchAnimKey] = useState(0);
@@ -127,8 +128,23 @@ export function JournalPage() {
   return (
     <>
       {/* Editorial Header Banner */}
-      <section className="border-b border-outline-subtle bg-sky-blue py-8">
-        <div className="max-w-5xl mx-auto px-4 md:px-8 flex flex-col gap-2">
+      <section className="relative overflow-hidden border-b border-outline-subtle bg-sky-blue py-12">
+        {!bannerBgError && (
+          <img
+            src="/assets/aistudio/17cd5237-b920-4bfd-910c-79e9b6a20fc6_664c8b7c.jfif"
+            alt=""
+            aria-hidden="true"
+            referrerPolicy="no-referrer"
+            onError={() => setBannerBgError(true)}
+            className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
+          />
+        )}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#C8D9E6]/92 via-[#C8D9E6]/82 to-[#C8D9E6]/68 pointer-events-none"
+        />
+
+        <div className="relative z-10 max-w-5xl mx-auto px-4 md:px-8 flex flex-col gap-2">
           <span className="font-mono text-mono-sm text-primary">
             EXIT PASS MICRO-JOURNAL
           </span>

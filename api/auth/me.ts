@@ -19,7 +19,9 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     return res.status(405).json({ error: 'Method not allowed.' });
   }
 
-  const token = extractBearerToken(req.headers?.authorization);
+  const token = extractBearerToken(
+    req.headers?.authorization ?? req.headers?.Authorization
+  );
   const session = token ? verifySessionToken(token) : null;
   if (!session) {
     return res.status(401).json({ error: 'Sign in required.' });

@@ -32,7 +32,9 @@ function parseJsonBody(body: unknown): unknown {
 export default async function handler(req: ApiRequest, res: ApiResponse) {
   res.setHeader('Cache-Control', 'no-store');
 
-  const token = extractBearerToken(req.headers?.authorization);
+  const token = extractBearerToken(
+    req.headers?.authorization ?? req.headers?.Authorization
+  );
   const session = token ? verifySessionToken(token) : null;
   if (!session) {
     return res.status(401).json({ error: 'Sign in required to access account journal.' });

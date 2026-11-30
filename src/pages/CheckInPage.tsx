@@ -1,20 +1,21 @@
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import {
-  LIKERT_STATEMENTS,
   MOOD_OPTIONS,
+  REFLECTION_SCALE_OPTIONS,
+  REFLECTION_STATEMENTS,
   STRESS_LEVELS,
   TIME_OF_DAY_OPTIONS,
 } from '../data/content';
 import { useCheckIns } from '../hooks/useCheckIns';
 import type { CheckInEntry, TimeOfDay } from '../types';
 
-const DEFAULT_LIKERT: Record<number, number> = {
-  1: 4,
+const DEFAULT_REFLECTION_SCORES: Record<number, number> = {
+  1: 3,
   2: 3,
-  3: 5,
-  4: 4,
-  5: 5,
+  3: 3,
+  4: 3,
+  5: 3,
 };
 
 function getEmpatheticConfirmation(stressScore: number): {
@@ -46,8 +47,8 @@ export function CheckInPage() {
   const [moodNote, setMoodNote] = useState<string>('');
   const [stressLevel, setStressLevel] = useState<number>(3);
   const [stressDriver, setStressDriver] = useState<string>('');
-  const [likertScores, setLikertScores] =
-    useState<Record<number, number>>(DEFAULT_LIKERT);
+  const [reflectionScores, setReflectionScores] =
+    useState<Record<number, number>>(DEFAULT_REFLECTION_SCORES);
   const [lastSubmittedStress, setLastSubmittedStress] = useState<number | null>(
     null
   );
@@ -66,8 +67,8 @@ export function CheckInPage() {
     deleteCheckIn,
   } = useCheckIns();
 
-  const handleLikertChange = (statementId: number, value: number) => {
-    setLikertScores((prev) => ({
+  const handleReflectionChange = (statementId: number, value: number) => {
+    setReflectionScores((prev) => ({
       ...prev,
       [statementId]: value,
     }));
@@ -94,7 +95,7 @@ export function CheckInPage() {
       moodNote: moodNote.trim(),
       stressLevel,
       stressDriver: stressDriver.trim(),
-      likertScores: { ...likertScores },
+      likertScores: { ...reflectionScores },
       savedAt: formatted,
     };
 
@@ -232,7 +233,7 @@ export function CheckInPage() {
               SECTION B
             </span>
             <h2 className="font-headline text-headline-md text-on-surface-card">
-              Stress Level Assessment Scale
+              Stress Level
             </h2>
             <p className="font-body text-body-md text-secondary mt-1">
               How intense does your stress feel right after the commute?
@@ -302,7 +303,7 @@ export function CheckInPage() {
           </label>
         </section>
 
-        {/* Section C: Post-Commute Emotional Validation (5-Point Likert Scale) */}
+        {/* Section C: Post-Commute Reflection */}
         <section className="bg-surface-card border border-outline-subtle rounded-lg p-6 md:p-8 shadow-sm flex flex-col gap-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
@@ -310,18 +311,18 @@ export function CheckInPage() {
                 SECTION C
               </span>
               <h2 className="font-headline text-headline-md text-on-surface-card">
-                5-Point Likert Scale Reflection
+                Post-Commute Reflection
               </h2>
             </div>
             <span className="font-label text-label-sm text-secondary">
-              1 = Strongly Disagree • 5 = Strongly Agree
+              Choose Disagree, Somewhat, or Agree
             </span>
           </div>
 
           <div className="flex flex-col divide-y divide-outline-subtle">
-            {LIKERT_STATEMENTS.map((statement) => {
+            {REFLECTION_STATEMENTS.map((statement) => {
               const currentVal =
-                likertScores[statement.id] ?? statement.defaultValue;
+                reflectionScores[statement.id] ?? statement.defaultValue;
               return (
                 <div
                   key={statement.id}
@@ -331,26 +332,28 @@ export function CheckInPage() {
                     {statement.text}
                   </p>
                   <div
-                    className="flex items-center gap-2 shrink-0"
+                    className="inline-flex p-1 rounded-full bg-surface border border-outline-subtle gap-1 shrink-0 self-start md:self-auto"
                     role="radiogroup"
-                    aria-label={`Statement ${statement.id} rating`}
+                    aria-label={statement.text}
                   >
-                    {[1, 2, 3, 4, 5].map((val) => {
-                      const isSelected = currentVal === val;
+                    {REFLECTION_SCALE_OPTIONS.map((option) => {
+                      const isSelected = currentVal === option.value;
                       return (
                         <button
-                          key={val}
+                          key={option.value}
                           type="button"
                           role="radio"
                           aria-checked={isSelected}
-                          onClick={() => handleLikertChange(statement.id, val)}
-                          className={`w-11 h-11 rounded-full font-label text-label-lg tabular-nums transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${
+                          onClick={() =>
+                            handleReflectionChange(statement.id, option.value)
+                          }
+                          className={`px-3.5 py-2 rounded-full font-label text-label-sm whitespace-nowrap shrink-0 transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${
                             isSelected
-                              ? 'border-2 border-primary bg-primary text-on-primary'
-                              : 'border border-outline-subtle bg-surface text-on-surface hover:border-secondary'
+                              ? 'bg-primary text-on-primary shadow-xs'
+                              : 'text-on-surface hover:bg-sky-blue hover:text-on-sky-blue'
                           }`}
                         >
-                          {val}
+                          {option.label}
                         </button>
                       );
                     })}

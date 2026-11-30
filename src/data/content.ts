@@ -23,31 +23,37 @@ export const STRESS_LEVELS = [
   { level: 5, label: 'Overwhelmed or near burnout' },
 ] as const;
 
-export const LIKERT_STATEMENTS = [
+export const REFLECTION_SCALE_OPTIONS = [
+  { value: 1, label: 'Disagree' },
+  { value: 3, label: 'Somewhat' },
+  { value: 5, label: 'Agree' },
+] as const;
+
+export const REFLECTION_STATEMENTS = [
   {
     id: 1,
-    text: 'Using public transportation today shaped how I felt emotionally when I arrived at my destination.',
-    defaultValue: 4,
+    text: 'Using public transportation today shaped how I emotionally felt',
+    defaultValue: 3,
   },
   {
     id: 2,
-    text: 'I can recognize specific emotions (like frustration, impatience, fatigue, or relief) triggered by my public transit ride.',
+    text: 'I can recognize when my commute negatively affects my mood and overall well-being',
     defaultValue: 3,
   },
   {
     id: 3,
-    text: 'I notice physical tension or mental drain from my commute before it carries over into the rest of my day.',
-    defaultValue: 5,
+    text: 'I notice when my commute makes me physically tired or mentally stressed',
+    defaultValue: 3,
   },
   {
     id: 4,
-    text: "My feelings about today's commute are valid given the travel conditions, delays, or crowding I faced.",
-    defaultValue: 4,
+    text: 'I understand that my feelings are valid because of the delays or traffic I faced',
+    defaultValue: 3,
   },
   {
     id: 5,
-    text: 'I have healthy ways to reset and validate my mental well-being after a draining or stressful commute.',
-    defaultValue: 5,
+    text: 'I take time to rest and recover after a tiring commute',
+    defaultValue: 3,
   },
 ] as const;
 
@@ -102,7 +108,7 @@ export const FLASHCARDS: FlashcardItem[] = [
     guidance:
       "Yikes! Too much load on your system. Go to your room and dim the lights. Take a quick nap and forget what's due just for a bit before jumping right into it. Step away for a bit, mute your phone for the next 10 minutes. Sit down and place both your feet on the floor and just breathe until the stress subsides.",
     flippedHeaderLabel: 'OVERSTIMULATING • GUIDANCE',
-    defaultFlipped: true,
+    defaultFlipped: false,
   },
 ];
 

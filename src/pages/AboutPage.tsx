@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 const GROUP_SEVEN_MEMBERS = [
   'Aldover, Olivia Jean S.',
@@ -9,48 +9,68 @@ const GROUP_SEVEN_MEMBERS = [
 ];
 
 export function AboutPage() {
+  const [purposeBgError, setPurposeBgError] = useState(false);
+  const [recoveryBgError, setRecoveryBgError] = useState(false);
+
   return (
     <>
       {/* Section 1: Purpose of the Website & Background of the Crisis */}
-      <section className="max-w-5xl w-full mx-auto px-4 md:px-8 pt-12 pb-8 flex flex-col gap-6">
-        <div className="flex flex-col gap-2">
-          <span className="font-mono text-mono-sm text-primary">
-            OUR STORY / ABOUT US
-          </span>
-          <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
-            Purpose of the Website
-          </h1>
-          <span className="font-label text-label-sm text-secondary">
-            Background of the Philippine Public Transportation Crisis
-          </span>
-        </div>
+      <section className="relative overflow-hidden border-b border-outline-subtle bg-surface py-12">
+        {!purposeBgError && (
+          <img
+            src="/assets/aistudio/f1a72496-e4ce-456a-8168-8c1b82ccf1f0_cbf9e83f.jfif"
+            alt=""
+            aria-hidden="true"
+            referrerPolicy="no-referrer"
+            onError={() => setPurposeBgError(true)}
+            className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
+          />
+        )}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-[#F5EFEB]/85 via-[#F5EFEB]/75 to-[#F5EFEB]/90 pointer-events-none"
+        />
 
-        <div className="bg-surface-card border border-outline-subtle rounded-lg p-6 md:p-8 shadow-sm flex flex-col gap-4">
-          <p className="font-body text-body-lg text-on-surface-card text-pretty">
-            Public transportation has been a problem in the Philippines for many
-            years. A lot of students rely on public transportation to get to
-            school. This can be difficult because of heavy traffic and long
-            waiting times. Sometimes students are already tired before they even
-            get to school.
-          </p>
-          <p className="font-body text-body-lg text-on-surface-card text-pretty">
-            Our previous project,{' '}
-            <strong className="font-semibold text-primary">
-              Biyahero: Commute Smart, Arrive Safe
-            </strong>
-            , focused on helping students prepare for the problems they might
-            face while commuting. This time we wanted to focus on how students
-            feel after their commute.
-          </p>
-          <p className="font-body text-body-lg text-on-surface-card text-pretty">
-            <strong className="font-semibold text-primary">
-              Biyahero: Rest Stop
-            </strong>{' '}
-            was created to help commuters take care of their mental health. The
-            website gives them a space to reflect on their experiences and
-            express how they feel. There are also simple activities that they
-            can try to relieve stress after a tiring commute.
-          </p>
+        <div className="relative z-10 max-w-5xl w-full mx-auto px-4 md:px-8 flex flex-col gap-6">
+          <div className="flex flex-col gap-2">
+            <span className="font-mono text-mono-sm text-primary">
+              OUR STORY / ABOUT US
+            </span>
+            <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+              Purpose of the Website
+            </h1>
+            <span className="font-label text-label-sm text-primary">
+              Background of the Philippine Public Transportation Crisis
+            </span>
+          </div>
+
+          <div className="bg-surface-card/92 backdrop-blur-[2px] border border-outline-subtle rounded-lg p-6 md:p-8 shadow-sm flex flex-col gap-4">
+            <p className="font-body text-body-lg text-on-surface-card text-pretty">
+              Public transportation has been a problem in the Philippines for
+              many years. A lot of students rely on public transportation to get
+              to school. This can be difficult because of heavy traffic and long
+              waiting times. Sometimes students are already tired before they
+              even get to school.
+            </p>
+            <p className="font-body text-body-lg text-on-surface-card text-pretty">
+              Our previous project,{' '}
+              <strong className="font-semibold text-primary">
+                Biyahero: Commute Smart, Arrive Safe
+              </strong>
+              , focused on helping students prepare for the problems they might
+              face while commuting. This time we wanted to focus on how students
+              feel after their commute.
+            </p>
+            <p className="font-body text-body-lg text-on-surface-card text-pretty">
+              <strong className="font-semibold text-primary">
+                Biyahero: Rest Stop
+              </strong>{' '}
+              was created to help commuters take care of their mental health.
+              The website gives them a space to reflect on their experiences and
+              express how they feel. There are also simple activities that they
+              can try to relieve stress after a tiring commute.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -100,8 +120,23 @@ export function AboutPage() {
       </section>
 
       {/* Section 3: Importance of a Post-Disaster Response */}
-      <section className="bg-primary text-on-primary py-12 my-6">
-        <div className="max-w-5xl mx-auto px-4 md:px-8 flex flex-col gap-5">
+      <section className="relative overflow-hidden bg-primary text-on-primary py-14 my-6">
+        {!recoveryBgError && (
+          <img
+            src="/assets/aistudio/135582ea-5f8a-4868-ae53-41311f7bddfb_331538b7.jfif"
+            alt=""
+            aria-hidden="true"
+            referrerPolicy="no-referrer"
+            onError={() => setRecoveryBgError(true)}
+            className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
+          />
+        )}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#2F4156]/92 via-[#2F4156]/84 to-[#2F4156]/72 pointer-events-none"
+        />
+
+        <div className="relative z-10 max-w-5xl mx-auto px-4 md:px-8 flex flex-col gap-5">
           <div className="flex flex-col gap-1">
             <span className="font-mono text-mono-sm text-sky-blue">
               WHY RECOVERY MATTERS

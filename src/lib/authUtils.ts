@@ -29,6 +29,31 @@ function getSessionSecret(): string {
   if (envSecret && envSecret.length >= 16) {
     return envSecret;
   }
+
+  const supabaseUrl = (
+    process.env.SUPABASE_URL ||
+    process.env.VITE_SUPABASE_URL ||
+    process.env.NEXT_PUBLIC_SUPABASE_URL ||
+    ''
+  ).trim();
+
+  const supabaseKey = (
+    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    process.env.SUPABASE_SECRET_KEY ||
+    process.env.SUPABASE_ANON_KEY ||
+    process.env.SUPABASE_PUBLISHABLE_KEY ||
+    process.env.VITE_SUPABASE_ANON_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+    ''
+  ).trim();
+
+  if (supabaseUrl || supabaseKey) {
+    return crypto
+      .createHmac('sha256', 'biyahero-rest-stop-session-signing-key-v1')
+      .update(`${supabaseUrl}:${supabaseKey}`)
+      .digest('hex');
+  }
+
   if (!globalThis._ephemeralSessionSecret) {
     globalThis._ephemeralSessionSecret = crypto.randomBytes(32).toString('hex');
   }
@@ -172,7 +197,8 @@ export function extractBearerToken(
 ): string | null {
   const value = Array.isArray(authHeader) ? authHeader[0] : authHeader;
   if (!value || typeof value !== 'string') return null;
-  if (!value.startsWith('Bearer ')) return null;
-  const token = value.slice('Bearer '.length).trim();
+  const match = value.trim().match(/^Bearer\s+(.+)$/i);
+  if (!match) return null;
+  const token = match[1].trim();
   return token || null;
 }

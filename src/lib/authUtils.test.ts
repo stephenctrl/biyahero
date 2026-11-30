@@ -48,6 +48,36 @@ test('signSessionToken and verifySessionToken round-trip and reject tampering', 
 
 test('extractBearerToken parses Bearer Authorization header cleanly', () => {
   assert.equal(extractBearerToken('Bearer abc.123'), 'abc.123');
+  assert.equal(extractBearerToken('bearer abc.123'), 'abc.123');
   assert.equal(extractBearerToken('Basic abc'), null);
   assert.equal(extractBearerToken(undefined), null);
+});
+
+test('verifySessionToken works across isolated globals when Supabase env is shared', () => {
+  const prevSecret = process.env.SESSION_SECRET;
+  const prevUrl = process.env.SUPABASE_URL;
+  const prevKey = process.env.SUPABASE_ANON_KEY;
+
+  delete process.env.SESSION_SECRET;
+  process.env.SUPABASE_URL = 'https://example-project.supabase.co';
+  process.env.SUPABASE_ANON_KEY = 'anon-key-fixture-123456';
+
+  try {
+    const token = signSessionToken({ userId: 'usr_cross', username: 'commuter01' });
+    // Simulate a separate serverless container with cleared globalThis secret
+    (globalThis as { _ephemeralSessionSecret?: string })._ephemeralSessionSecret =
+      'different-container-random-secret';
+    const verified = verifySessionToken(token);
+    assert.deepEqual(
+      verified ? { userId: verified.userId, username: verified.username } : null,
+      { userId: 'usr_cross', username: 'commuter01' }
+    );
+  } finally {
+    if (prevSecret !== undefined) process.env.SESSION_SECRET = prevSecret;
+    else delete process.env.SESSION_SECRET;
+    if (prevUrl !== undefined) process.env.SUPABASE_URL = prevUrl;
+    else delete process.env.SUPABASE_URL;
+    if (prevKey !== undefined) process.env.SUPABASE_ANON_KEY = prevKey;
+    else delete process.env.SUPABASE_ANON_KEY;
+  }
 });
