@@ -136,25 +136,27 @@ export function JournalPage() {
             aria-hidden="true"
             referrerPolicy="no-referrer"
             onError={() => setBannerBgError(true)}
-            className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
+            className="absolute inset-0 w-full h-full object-cover object-center opacity-80 pointer-events-none select-none"
           />
         )}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#C8D9E6]/92 via-[#C8D9E6]/82 to-[#C8D9E6]/68 pointer-events-none"
+          className="absolute inset-0 bg-[#C8D9E6]/20 pointer-events-none"
         />
 
-        <div className="relative z-10 max-w-5xl mx-auto px-4 md:px-8 flex flex-col gap-2">
-          <span className="font-mono text-mono-sm text-primary">
-            EXIT PASS MICRO-JOURNAL
-          </span>
-          <h1 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-sky-blue text-balance">
-            Journal — Featuring Your Stories
-          </h1>
-          <p className="font-body text-body-lg text-on-sky-blue max-w-prose text-pretty">
-            Before you put the day away, punch your Exit Pass. Jot down one
-            small detail from your ride and leave the rest on the paper.
-          </p>
+        <div className="relative z-10 max-w-5xl mx-auto px-4 md:px-8">
+          <div className="bg-[#C8D9E6]/82 backdrop-blur-[2px] border border-outline-subtle/80 rounded-lg p-6 max-w-2xl shadow-xs flex flex-col gap-2">
+            <span className="font-mono text-mono-sm text-primary">
+              EXIT PASS MICRO-JOURNAL
+            </span>
+            <h1 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-sky-blue text-balance">
+              Journal — Featuring Your Stories
+            </h1>
+            <p className="font-body text-body-lg text-on-sky-blue max-w-prose text-pretty">
+              Before you put the day away, punch your Exit Pass. Jot down one
+              small detail from your ride and leave the rest on the paper.
+            </p>
+          </div>
         </div>
       </section>
 

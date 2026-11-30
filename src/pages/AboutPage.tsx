@@ -23,16 +23,16 @@ export function AboutPage() {
             aria-hidden="true"
             referrerPolicy="no-referrer"
             onError={() => setPurposeBgError(true)}
-            className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
+            className="absolute inset-0 w-full h-full object-cover object-center opacity-80 pointer-events-none select-none"
           />
         )}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-[#F5EFEB]/85 via-[#F5EFEB]/75 to-[#F5EFEB]/90 pointer-events-none"
+          className="absolute inset-0 bg-[#F5EFEB]/20 pointer-events-none"
         />
 
         <div className="relative z-10 max-w-5xl w-full mx-auto px-4 md:px-8 flex flex-col gap-6">
-          <div className="flex flex-col gap-2">
+          <div className="bg-[#F5EFEB]/85 backdrop-blur-[2px] border border-outline-subtle/80 rounded-lg px-6 py-4 self-start shadow-xs flex flex-col gap-1.5">
             <span className="font-mono text-mono-sm text-primary">
               OUR STORY / ABOUT US
             </span>
@@ -128,47 +128,49 @@ export function AboutPage() {
             aria-hidden="true"
             referrerPolicy="no-referrer"
             onError={() => setRecoveryBgError(true)}
-            className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
+            className="absolute inset-0 w-full h-full object-cover object-center opacity-80 pointer-events-none select-none"
           />
         )}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#2F4156]/92 via-[#2F4156]/84 to-[#2F4156]/72 pointer-events-none"
+          className="absolute inset-0 bg-[#2F4156]/20 pointer-events-none"
         />
 
-        <div className="relative z-10 max-w-5xl mx-auto px-4 md:px-8 flex flex-col gap-5">
-          <div className="flex flex-col gap-1">
-            <span className="font-mono text-mono-sm text-sky-blue">
-              WHY RECOVERY MATTERS
-            </span>
-            <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-primary text-balance">
-              Importance of a post-disaster response
-            </h2>
-          </div>
+        <div className="relative z-10 max-w-5xl mx-auto px-4 md:px-8">
+          <div className="bg-[#2F4156]/75 backdrop-blur-[2px] border border-sky-blue/25 rounded-lg p-6 md:p-8 max-w-2xl flex flex-col gap-5 shadow-sm">
+            <div className="flex flex-col gap-1">
+              <span className="font-mono text-mono-sm text-sky-blue">
+                WHY RECOVERY MATTERS
+              </span>
+              <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-primary text-balance">
+                Importance of a post-disaster response
+              </h2>
+            </div>
 
-          <div className="flex flex-col gap-4 max-w-prose">
-            <p className="font-body text-body-lg text-sky-blue text-pretty">
-              When dealing with a crisis, it is important to consider how people
-              recover from it. Getting through a difficult situation does not
-              always mean that the stress from it is gone.
-            </p>
-            <p className="font-body text-body-lg text-sky-blue text-pretty">
-              The public transportation crisis is different from a typical
-              disaster since it is an ongoing problem. Commuters may still feel
-              tired or frustrated even after getting home. Some might not even
-              have enough time to rest before going through the same experience
-              the next day.
-            </p>
-            <p className="font-body text-body-lg text-sky-blue text-pretty">
-              This is why mental health and psychosocial support are important.
-              Simple things like writing about your day or taking some time to
-              relax may help you deal with stress.
-            </p>
-            <p className="font-body text-body-lg text-on-primary text-pretty">
-              Although our website cannot solve the transportation crisis in the
-              Philippines, we hope that it can help commuters cope with some of
-              its effects on their mental health.
-            </p>
+            <div className="flex flex-col gap-4 max-w-prose">
+              <p className="font-body text-body-lg text-sky-blue text-pretty">
+                When dealing with a crisis, it is important to consider how
+                people recover from it. Getting through a difficult situation
+                does not always mean that the stress from it is gone.
+              </p>
+              <p className="font-body text-body-lg text-sky-blue text-pretty">
+                The public transportation crisis is different from a typical
+                disaster since it is an ongoing problem. Commuters may still
+                feel tired or frustrated even after getting home. Some might not
+                even have enough time to rest before going through the same
+                experience the next day.
+              </p>
+              <p className="font-body text-body-lg text-sky-blue text-pretty">
+                This is why mental health and psychosocial support are
+                important. Simple things like writing about your day or taking
+                some time to relax may help you deal with stress.
+              </p>
+              <p className="font-body text-body-lg text-on-primary text-pretty">
+                Although our website cannot solve the transportation crisis in
+                the Philippines, we hope that it can help commuters cope with
+                some of its effects on their mental health.
+              </p>
+            </div>
           </div>
         </div>
       </section>
